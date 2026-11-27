@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two editable signup flows you can host on a static site.">
+  <title>Startup Funnel Kit</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="funnels.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#waitlist">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      Startup Funnel Kit
+    </a>
+    <nav aria-label="Funnel templates">
+      <a href="#waitlist" data-template="waitlist">Waitlist</a>
+      <a href="#trial" data-template="trial">Free trial</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="funnel">
+      <section aria-labelledby="heading">
+        <p id="brand" class="brand"></p>
+        <h1 id="heading" tabindex="-1"></h1>
+        <p id="description" class="description"></p>
+
+        <form id="signup" hidden>
+          <label for="email">Email address</label>
+          <div class="form-row">
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+            <button id="submit" type="submit"></button>
+          </div>
+          <p id="form-note" class="note"></p>
+        </form>
+
+        <div id="next" hidden>
+          <a id="next-link" class="button" href="#waitlist/referral"></a>
+        </div>
+
+        <div id="referral" hidden>
+          <label for="referral-url">Your share link</label>
+          <div class="form-row">
+            <input id="referral-url" type="url" readonly>
+            <button id="copy" type="button">Copy link</button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <noscript>Enable JavaScript to preview the signup and confirmation steps.</noscript>
+      </section>
+
+      <aside class="preview" aria-labelledby="preview-title">
+        <div class="board">
+          <div class="board-top">
+            <span id="preview-title"></span>
+            <span class="board-badge">Example</span>
+          </div>
+          <ol id="preview-rows"></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p id="flow"></p>
+  </footer>
+</body>
+</html>
